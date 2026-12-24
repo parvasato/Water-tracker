@@ -17,7 +17,7 @@ jobs:
       - run: unzip water-tracker.zip
       - run: npm ci && npx expo prebuild -p android --no-install
         working-directory: water-tracker
-      - run: ./gradlew assembleRelease
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: water-tracker/android
       - run: gh release create "v${{ github.run_number }}" water-tracker/android/app/build/outputs/apk/release/app-release.apk
         env:
